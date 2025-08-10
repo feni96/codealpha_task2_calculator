@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔬 Scientific Calculator with History</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+    <div class="calculator">
+  
+      <!-- Display -->
+
+      <div class="display" id="display">0</div>
+
+      <!-- History Panel Toggle -->
+      <button class="history-toggle" onclick="toggleHistory()">🕓</button>
+      <div class="history-panel" id="historyPanel">
+        <h4>History</h4>
+        <ul id="historyList"></ul>
+        <button class="clear-history" onclick="clearHistory()">
+          Clear All
+        </button>
+      </div>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <!-- Row 1: Scientific -->
+        <button class="func" onclick="calculateScientific('sin')">sin</button>
+        <button class="func" onclick="calculateScientific('cos')">cos</button>
+        <button class="func" onclick="calculateScientific('tan')">tan</button>
+        <button class="func" onclick="calculateScientific('sqrt')">√</button>
+
+        <button class="func" onclick="calculateScientific('log')">log</button>
+        <button class="func" onclick="calculateScientific('ln')">ln</button>
+        <button class="func" onclick="appendOperator('^')">xʸ</button>
+        <button class="func" onclick="appendNumber('π')">π</button>
+
+        <!-- Row 2: Clear & Operations -->
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="backspace" onclick="backspace()">⌫</button>
+        <button class="func" onclick="appendOperator('(')">(</button>
+        <button class="func" onclick="appendOperator(')')">)</button>
+
+        <!-- Row 3 -->
+        <button class="num" onclick="appendNumber('7')">7</button>
+        <button class="num" onclick="appendNumber('8')">8</button>
+        <button class="num" onclick="appendNumber('9')">9</button>
+        <button class="op" onclick="appendOperator('/')">÷</button>
+
+        <!-- Row 4 -->
+        <button class="num" onclick="appendNumber('4')">4</button>
+        <button class="num" onclick="appendNumber('5')">5</button>
+        <button class="num" onclick="appendNumber('6')">6</button>
+        <button class="op" onclick="appendOperator('*')">×</button>
+
+        <!-- Row 5 -->
+        <button class="num" onclick="appendNumber('1')">1</button>
+        <button class="num" onclick="appendNumber('2')">2</button>
+        <button class="num" onclick="appendNumber('3')">3</button>
+        <button class="op" onclick="appendOperator('-')">−</button>
+
+        <!-- Row 6 -->
+        <button class="num" onclick="appendNumber('0')">0</button>
+        <button class="num" onclick="appendDecimal()">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+        <button class="op" onclick="appendOperator('+')">+</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
